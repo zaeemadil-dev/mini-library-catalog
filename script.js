@@ -693,3 +693,22 @@ signoutButton.addEventListener("click", async function() {
         alert("Unable to sign out. Please try again.");
     }
 });
+
+
+document.addEventListener("click", function(event) {
+    const clickedLink = event.target.closest(
+        'a[href="#dashboard"], a[href="#books"], a[href="#my-loans"]'
+    );
+
+    if (!clickedLink) return;
+
+    const target = clickedLink.getAttribute("href");
+
+    document.querySelectorAll(".sidebar-nav .nav-link").forEach(link => {
+        link.classList.toggle("active", link.getAttribute("href") === target);
+    });
+});
+
+lucide.createIcons();
+
+

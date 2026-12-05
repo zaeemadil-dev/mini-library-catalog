@@ -94,20 +94,22 @@
                 <p class="section-label">MENU</p>
 
                 <nav class="sidebar-nav">
-                    <a href="#dashboard" class="nav-link active">
-                        <span>▦</span>
-                        Dashboard
-                    </a>
 
-                    <a href="#books" class="nav-link">
-                        <span>▤</span>
-                        Browse Books
-                    </a>
+                <a href="#dashboard" class="nav-link active">
+             <i data-lucide="layout-dashboard"></i>
+                 Dashboard
+                </a>
 
-                    <a href="#my-loans" class="nav-link">
-                        <span>▣</span>
-                        My Loans
-                    </a>
+                <a href="#books" class="nav-link">
+             <i data-lucide="book-open"></i>
+                 Browse Books
+                </a>
+
+<a href="#my-loans" class="nav-link">
+    <i data-lucide="book-marked"></i>
+    My Loans
+</a>
+
                 </nav>
             </div>
 
@@ -173,34 +175,41 @@
                 </div>
 
                 <div class="stats-grid">
+            <div class="stat-card">
+            <div class="stat-icon books-icon">
+             <i data-lucide="library-big"></i>
+            </div>
+            <p>Total Books</p>
+            <h2 id="total-books">--</h2>
+            <span>In library collection</span>
+</div>
 
-                    <div class="stat-card">
-                        <div class="stat-icon books-icon">▤</div>
-                        <p>Total Books</p>
-                        <h2 id="total-books">--</h2>
-                        <span>In library collection</span>
-                    </div>
+<div class="stat-card">
+    <div class="stat-icon available-icon">
+        <i data-lucide="book-check"></i>
+    </div>
+    <p>Available Books</p>
+    <h2 id="available-books">--</h2>
+    <span>Ready to borrow</span>
+</div>
 
-                    <div class="stat-card">
-                        <div class="stat-icon available-icon">✓</div>
-                        <p>Available Books</p>
-                        <h2 id="available-books">--</h2>
-                        <span>Ready to borrow</span>
-                    </div>
+<div class="stat-card">
+    <div class="stat-icon loans-icon">
+        <i data-lucide="book-copy"></i>
+    </div>
+    <p>My Active Loans</p>
+    <h2 id="active-loans">--</h2>
+    <span>Your borrowed books</span>
+</div>
 
-                    <div class="stat-card">
-                        <div class="stat-icon loans-icon">▣</div>
-                        <p>My Active Loans</p>
-                        <h2 id="active-loans">--</h2>
-                        <span>Your borrowed books</span>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon requests-icon">◷</div>
-                        <p>Pending Requests</p>
-                        <h2 id="pending-requests">--</h2>
-                        <span>Awaiting approval</span>
-                    </div>
+<div class="stat-card">
+    <div class="stat-icon requests-icon">
+        <i data-lucide="clock"></i>
+    </div>
+    <p>Pending Requests</p>
+    <h2 id="pending-requests">--</h2>
+    <span>Awaiting approval</span>
+</div>
 
                 </div>
 
@@ -353,7 +362,7 @@
         </main>
 
     </div>
-
+        <script src="https://unpkg.com/lucide@latest"></script>
         <script type="module" src="script.js"></script>
 
     </body>

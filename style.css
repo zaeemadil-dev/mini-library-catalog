@@ -1097,3 +1097,8 @@ a {
     transform: scale(0.96);
 }
 
+.stat-icon svg {
+    width: 19px;
+    height: 19px;
+    stroke-width: 1.8;
+}
