@@ -89,7 +89,7 @@ https://github.com/zaeemadil-dev/mini-library-catalog
 www.linkedin.com/in/zaeem-adil-a02603433
 
 **Live Website:**  
-Will be added after deployment.
+https://mini-library-catalog.vercel.app
 
 ### Developed By
 
