@@ -216,7 +216,10 @@ function saveLoans() {
 }
 
 function getBook(bookId) {
-    return books.find(book => book.id === Number(bookId));
+    return books.find(book =>
+        book.id === Number(bookId) ||
+        book.firestoreId === bookId
+    );
 }
 
 function selectBook(bookId) {
@@ -358,7 +361,10 @@ function renderLoans() {
     }
 
     loansContainer.innerHTML = loans.map(loan => {
-        const book = getBook(loan.bookId);
+        const book = getBook(loan.bookId) || {
+    title: loan.bookTitle || "Unknown Book",
+    author: loan.author || "Unknown Author"
+};
 
         if (!book) return "";
 
@@ -477,21 +483,23 @@ function updateDashboard() {
     document.getElementById("pending-requests").textContent = pendingRequests;
 }
 
+
 function renderApp() {
     renderBooks();
     renderLoans();
     updateDashboard();
 }
 
-booksContainer.addEventListener("click", function(event) {
+booksContainer.addEventListener("click", async function(event) {
     const button = event.target.closest("[data-book-id]");
 
     if (!button || button.disabled) return;
 
     const bookId = Number(button.dataset.bookId);
     const book = getBook(bookId);
+    const user = auth.currentUser;
 
-    if (!book || !book.available) return;
+    if (!book || !book.available || !user) return;
 
     const alreadyRequested = loans.some(
         loan => loan.bookId === bookId &&
@@ -500,20 +508,32 @@ booksContainer.addEventListener("click", function(event) {
 
     if (alreadyRequested) return;
 
-    const newLoan = {
-        id: Date.now(),
-        bookId: bookId,
-        requestDate: new Date().toLocaleDateString(),
-        status: "Pending"
-    };
+    button.disabled = true;
+    button.textContent = "Submitting...";
 
-    loans.push(newLoan);
+    try {
+        await addDoc(collection(db, "loans"), {
+            bookId: book.id,
+            bookTitle: book.title,
+            author: book.author,
+            requestDate: new Date().toLocaleDateString(),
+            status: "Pending",
+            userId: user.uid,
+            createdAt: serverTimestamp()
+        });
 
-    saveLoans();
-    renderApp();
+        await loadUserLoans();
+        renderApp();
 
-    alert("Your loan request has been submitted successfully!");
+        alert("Your loan request has been submitted successfully!");
+
+    } catch (error) {
+        console.error("Loan request error:", error);
+        alert("Unable to submit loan request. Please try again.");
+        renderApp();
+    }
 });
+
 
 searchInput.addEventListener("input", renderBooks);
 
